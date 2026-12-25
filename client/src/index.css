@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Sleek dark-surface theme matching user UI/UX design */
+    --background: 233 17% 9%;       /* #14151c */
+    --foreground: 228 24% 96%;      /* #f3f4f8 */
+
+    --card: 231 17% 14%;            /* #1e202b */
+    --card-foreground: 228 24% 96%;
+
+    --popover: 231 17% 14%;
+    --popover-foreground: 228 24% 96%;
+
+    --primary: 348 100% 68%;        /* #ff5e7e */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 229 18% 18%;       /* #272a38 */
+    --secondary-foreground: 228 24% 96%;
+
+    --muted: 229 18% 18%;
+    --muted-foreground: 226 15% 65%; /* #9aa0b4 */
+
+    --accent: 229 18% 20%;
+    --accent-foreground: 228 24% 96%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 15% 21%;
+    --input: 230 15% 21%;
+    --ring: 348 100% 68%;
+
+    --radius: 0.75rem;
+
+    /* Dynamic user accent gradient & editor typography size */
+    --bricks-accent: #ff5e7e;
+    --bricks-accent-2: #ff9966;
+    --bricks-grad: linear-gradient(135deg, var(--bricks-accent), var(--bricks-accent-2));
+    --editor-size: 15px;
+  }
+
+  .light {
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 348 92% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 93%;
+    --secondary-foreground: 222 35% 18%;
+
+    --muted: 220 14% 94%;
+    --muted-foreground: 215 16% 44%;
+
+    --accent: 220 14% 92%;
+    --accent-foreground: 222 47% 11%;
+
+    --border: 220 14% 88%;
+    --input: 220 14% 86%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+  }
+  code, pre, textarea.font-mono, input.font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.bricks-gradient-text {
+  background: var(--bricks-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bricks-gradient-bg {
+  background: var(--bricks-grad);
+  color: #ffffff;
+}
+
+.editor-sized-text {
+  font-size: var(--editor-size);
+  line-height: 1.6;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(154, 160, 180, 0.25); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(154, 160, 180, 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

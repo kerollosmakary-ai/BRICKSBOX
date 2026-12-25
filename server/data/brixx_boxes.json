@@ -1,0 +1,527 @@
+[
+  {
+    "id": "json-code-studio",
+    "name": "JSON_Code_Studio",
+    "pinned": true,
+    "studioType": "json_code",
+    "toolType": "json_script",
+    "capability": "code",
+    "initialRequest": "Maintain a live JSON script whose changes update Output, Preview, and Code together. Edit, debug, or refine the JSON using the input or AI button.",
+    "agreedInstructions": "Edit, debug, and refine the workspace JSON so toolOutput (JSON), htmlContent (live Preview), and codeContent (source Code) always stay synchronized.",
+    "skillMd": "# JSON_Code_Studio — Operating Rules (skill.md)\n\n## Live Code & JSON Sync Engine\n- This workspace IS a code/JSON studio: every edit to the JSON drives the Output, live Preview, and Source Code together.\n- Keep \"toolOutput\" as valid formatted JSON containing the component schema, \"htmlContent\" (self-contained HTML/CSS preview), and \"codeContent\" (clean typed source code).\n\n## Input & AI Copilot Behavior\n- Prompts entered in the input box and AI refinements target **editing, debugging, and refining the JSON** in sync with the previous output.\n- Always update \"previewKind\" (\"html\"), \"htmlContent\", \"codeContent\", and \"toolOutput\" JSON together so Preview, Code, and Output stay aligned.",
+    "promptMd": "Edit, debug, or refine the MetricSummaryCard JSON to update its output, live preview, and source code together.",
+    "workspaceYaml": "workspace: \"JSON_Code_Studio\"\nstudio: json_code\noutput_format: json_script\nauto_approve: true\npermissions:\n  allow_tts: false\n  allow_file_write: true\n  allow_html: true\n  allow_code: true\nallowed_outputs:\n  - json\n  - html\n  - ts\n  - md",
+    "autoApproveActions": true,
+    "assets": [
+      {
+        "id": "asset-json-code-1",
+        "name": "component.json",
+        "mimeType": "application/json",
+        "content": "{\n  \"workspace\": \"JSON_Code_Studio\",\n  \"component\": \"MetricSummaryCard\",\n  \"version\": \"1.0.0\",\n  \"title\": \"Workspace Metrics\",\n  \"theme\": {\n    \"accent\": \"#ff5e7e\",\n    \"surface\": \"#1e202b\"\n  },\n  \"items\": [\n    {\n      \"label\": \"Active Runs\",\n      \"value\": \"24\"\n    },\n    {\n      \"label\": \"Pass Rate\",\n      \"value\": \"98%\"\n    }\n  ],\n  \"htmlContent\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\" />\\n<style>\\n  body { margin: 0; padding: 16px; background: #14151c; color: #f3f4f8; font-family: system-ui, -apple-system, sans-serif; }\\n  .card { background: #1e202b; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }\\n  .eyebrow { font-size: 11px; color: #ff5e7e; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }\\n  h2 { margin: 4px 0 12px; font-size: 16px; }\\n  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }\\n  .kpi { background: #272a38; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 12px; }\\n  .label { font-size: 11px; color: #9aa0b4; }\\n  .val { font-size: 18px; font-weight: 700; margin-top: 2px; }\\n</style>\\n</head>\\n<body>\\n  <div class=\\\"card\\\">\\n    <div class=\\\"eyebrow\\\">MetricSummaryCard · v1.0</div>\\n    <h2>Workspace Metrics</h2>\\n    <div class=\\\"grid\\\">\\n      <div class=\\\"kpi\\\"><div class=\\\"label\\\">Active Runs</div><div class=\\\"val\\\">24</div></div>\\n      <div class=\\\"kpi\\\"><div class=\\\"label\\\">Pass Rate</div><div class=\\\"val\\\">98%</div></div>\\n    </div>\\n  </div>\\n</body>\\n</html>\",\n  \"codeLanguage\": \"typescript\",\n  \"codeFilename\": \"MetricSummaryCard.ts\",\n  \"codeContent\": \"export interface MetricItem {\\n  label: string;\\n  value: string;\\n}\\n\\nexport function renderMetricSummary(title: string, items: MetricItem[]): string {\\n  return items.map((item) => `${item.label}: ${item.value}`).join(\\\" | \\\");\\n}\"\n}",
+        "addedAt": "2026-12-04T17:25:34.106Z"
+      }
+    ],
+    "actionRuns": [
+      {
+        "id": "run-jc-1",
+        "prompt": "Initialize JSON_Code_Studio synchronized component",
+        "status": "completed",
+        "createdAt": "2026-12-04T17:25:34.106Z",
+        "completedAt": "2026-12-04T17:25:34.106Z",
+        "steps": [
+          {
+            "id": "st-jc-1",
+            "action": "Read",
+            "description": "Load JSON schema and skill.md sync rules",
+            "permission": "read_workspace",
+            "permitted": true,
+            "status": "completed",
+            "resultSummary": "Loaded MetricSummaryCard schema"
+          },
+          {
+            "id": "st-jc-2",
+            "action": "Generate",
+            "description": "Compile synced JSON output, live HTML preview, and TypeScript code",
+            "permission": "generate_code",
+            "permitted": true,
+            "status": "completed",
+            "resultSummary": "Output, Preview & Code synced"
+          },
+          {
+            "id": "st-jc-3",
+            "action": "Save",
+            "description": "Write MetricSummaryCard.ts to outputs/",
+            "permission": "write_outputs",
+            "permitted": true,
+            "status": "completed",
+            "resultSummary": "Saved to workspace outputs/"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "id": "out-jc-1",
+        "filename": "MetricSummaryCard.ts",
+        "previewKind": "html",
+        "mimeType": "text/plain",
+        "content": "{\n  \"workspace\": \"JSON_Code_Studio\",\n  \"component\": \"MetricSummaryCard\",\n  \"version\": \"1.0.0\",\n  \"title\": \"Workspace Metrics\",\n  \"theme\": {\n    \"accent\": \"#ff5e7e\",\n    \"surface\": \"#1e202b\"\n  },\n  \"items\": [\n    {\n      \"label\": \"Active Runs\",\n      \"value\": \"24\"\n    },\n    {\n      \"label\": \"Pass Rate\",\n      \"value\": \"98%\"\n    }\n  ],\n  \"htmlContent\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\" />\\n<style>\\n  body { margin: 0; padding: 16px; background: #14151c; color: #f3f4f8; font-family: system-ui, -apple-system, sans-serif; }\\n  .card { background: #1e202b; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }\\n  .eyebrow { font-size: 11px; color: #ff5e7e; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }\\n  h2 { margin: 4px 0 12px; font-size: 16px; }\\n  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }\\n  .kpi { background: #272a38; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 12px; }\\n  .label { font-size: 11px; color: #9aa0b4; }\\n  .val { font-size: 18px; font-weight: 700; margin-top: 2px; }\\n</style>\\n</head>\\n<body>\\n  <div class=\\\"card\\\">\\n    <div class=\\\"eyebrow\\\">MetricSummaryCard · v1.0</div>\\n    <h2>Workspace Metrics</h2>\\n    <div class=\\\"grid\\\">\\n      <div class=\\\"kpi\\\"><div class=\\\"label\\\">Active Runs</div><div class=\\\"val\\\">24</div></div>\\n      <div class=\\\"kpi\\\"><div class=\\\"label\\\">Pass Rate</div><div class=\\\"val\\\">98%</div></div>\\n    </div>\\n  </div>\\n</body>\\n</html>\",\n  \"codeLanguage\": \"typescript\",\n  \"codeFilename\": \"MetricSummaryCard.ts\",\n  \"codeContent\": \"export interface MetricItem {\\n  label: string;\\n  value: string;\\n}\\n\\nexport function renderMetricSummary(title: string, items: MetricItem[]): string {\\n  return items.map((item) => `${item.label}: ${item.value}`).join(\\\" | \\\");\\n}\"\n}",
+        "createdAt": "2026-12-04T17:25:34.106Z"
+      }
+    ],
+    "history": [
+      {
+        "id": "hist-jc-1",
+        "summary": "Initialized JSON_Code_Studio (Output, Preview & Code synced)",
+        "promptSnapshot": "Initialize JSON_Code_Studio workspace.",
+        "outputSnapshot": "{\n  \"workspace\": \"JSON_Code_Studio\",\n  \"component\": \"MetricSummaryCard\",\n  \"version\": \"1.0.0\",\n  \"title\": \"Workspace Metrics\",\n  \"theme\": {\n    \"accent\": \"#ff5e7e\",\n    \"surface\": \"#1e202b\"\n  },\n  \"items\": [\n    {\n      \"label\": \"Active Runs\",\n      \"value\": \"24\"\n    },\n    {\n      \"label\": \"Pass Rate\",\n      \"value\": \"98%\"\n    }\n  ],\n  \"htmlContent\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\" />\\n<style>\\n  body { margin: 0; padding: 16px; background: #14151c; color: #f3f4f8; font-family: system-ui, -apple-system, sans-serif; }\\n  .card { background: #1e202b; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }\\n  .eyebrow { font-size: 11px; color: #ff5e7e; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }\\n  h2 { margin: 4px 0 12px; font-size: 16px; }\\n  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }\\n  .kpi { background: #272a38; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 12px; }\\n  .label { font-size: 11px; color: #9aa0b4; }\\n  .val { font-size: 18px; font-weight: 700; margin-top: 2px; }\\n</style>\\n</head>\\n<body>\\n  <div class=\\\"card\\\">\\n    <div class=\\\"eyebrow\\\">MetricSummaryCard · v1.0</div>\\n    <h2>Workspace Metrics</h2>\\n    <div class=\\\"grid\\\">\\n      <div class=\\\"kpi\\\"><div class=\\\"label\\\">Active Runs</div><div class=\\\"val\\\">24</div></div>\\n      <div class=\\\"kpi\\\"><div class=\\\"label\\\">Pass Rate</div><div class=\\\"val\\\">98%</div></div>\\n    </div>\\n  </div>\\n</body>\\n</html>\",\n  \"codeLanguage\": \"typescript\",\n  \"codeFilename\": \"MetricSummaryCard.ts\",\n  \"codeContent\": \"export interface MetricItem {\\n  label: string;\\n  value: string;\\n}\\n\\nexport function renderMetricSummary(title: string, items: MetricItem[]): string {\\n  return items.map((item) => `${item.label}: ${item.value}`).join(\\\" | \\\");\\n}\"\n}",
+        "skillSnapshot": "# JSON_Code_Studio — Operating Rules (skill.md)\n\n## Live Code & JSON Sync Engine\n- This workspace IS a code/JSON studio: every edit to the JSON drives the Output, live Preview, and Source Code together.\n- Keep \"toolOutput\" as valid formatted JSON containing the component schema, \"htmlContent\" (self-contained HTML/CSS preview), and \"codeContent\" (clean typed source code).\n\n## Input & AI Copilot Behavior\n- Prompts entered in the input box and AI refinements target **editing, debugging, and refining the JSON** in sync with the previous output.\n- Always update \"previewKind\" (\"html\"), \"htmlContent\", \"codeContent\", and \"toolOutput\" JSON together so Preview, Code, and Output stay aligned.",
+        "timestamp": "2026-12-04T17:25:34.106Z"
+      }
+    ],
+    "isConfigured": true,
+    "lastOutput": "{\n  \"workspace\": \"JSON_Code_Studio\",\n  \"component\": \"MetricSummaryCard\",\n  \"version\": \"1.0.0\",\n  \"title\": \"Workspace Metrics\",\n  \"theme\": {\n    \"accent\": \"#ff5e7e\",\n    \"surface\": \"#1e202b\"\n  },\n  \"items\": [\n    {\n      \"label\": \"Active Runs\",\n      \"value\": \"24\"\n    },\n    {\n      \"label\": \"Pass Rate\",\n      \"value\": \"98%\"\n    }\n  ],\n  \"htmlContent\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\" />\\n<style>\\n  body { margin: 0; padding: 16px; background: #14151c; color: #f3f4f8; font-family: system-ui, -apple-system, sans-serif; }\\n  .card { background: #1e202b; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }\\n  .eyebrow { font-size: 11px; color: #ff5e7e; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }\\n  h2 { margin: 4px 0 12px; font-size: 16px; }\\n  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }\\n  .kpi { background: #272a38; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 12px; }\\n  .label { font-size: 11px; color: #9aa0b4; }\\n  .val { font-size: 18px; font-weight: 700; margin-top: 2px; }\\n</style>\\n</head>\\n<body>\\n  <div class=\\\"card\\\">\\n    <div class=\\\"eyebrow\\\">MetricSummaryCard · v1.0</div>\\n    <h2>Workspace Metrics</h2>\\n    <div class=\\\"grid\\\">\\n      <div class=\\\"kpi\\\"><div class=\\\"label\\\">Active Runs</div><div class=\\\"val\\\">24</div></div>\\n      <div class=\\\"kpi\\\"><div class=\\\"label\\\">Pass Rate</div><div class=\\\"val\\\">98%</div></div>\\n    </div>\\n  </div>\\n</body>\\n</html>\",\n  \"codeLanguage\": \"typescript\",\n  \"codeFilename\": \"MetricSummaryCard.ts\",\n  \"codeContent\": \"export interface MetricItem {\\n  label: string;\\n  value: string;\\n}\\n\\nexport function renderMetricSummary(title: string, items: MetricItem[]): string {\\n  return items.map((item) => `${item.label}: ${item.value}`).join(\\\" | \\\");\\n}\"\n}",
+    "messages": [
+      {
+        "id": "m-jc-1",
+        "role": "user",
+        "kind": "setup",
+        "content": "Initialize a code workspace where JSON changes update the output, live preview, and source code together.",
+        "timestamp": "2026-12-04T17:25:34.106Z"
+      },
+      {
+        "id": "m-jc-2",
+        "role": "assistant",
+        "kind": "setup",
+        "content": "JSON_Code_Studio is ready. Edit the JSON tab directly, select any text to refine in place, or use the input and AI button below to edit, debug, and refine the JSON.",
+        "toolOutput": "{\n  \"workspace\": \"JSON_Code_Studio\",\n  \"component\": \"MetricSummaryCard\",\n  \"version\": \"1.0.0\",\n  \"title\": \"Workspace Metrics\",\n  \"theme\": {\n    \"accent\": \"#ff5e7e\",\n    \"surface\": \"#1e202b\"\n  },\n  \"items\": [\n    {\n      \"label\": \"Active Runs\",\n      \"value\": \"24\"\n    },\n    {\n      \"label\": \"Pass Rate\",\n      \"value\": \"98%\"\n    }\n  ],\n  \"htmlContent\": \"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n<head>\\n<meta charset=\\\"utf-8\\\" />\\n<style>\\n  body { margin: 0; padding: 16px; background: #14151c; color: #f3f4f8; font-family: system-ui, -apple-system, sans-serif; }\\n  .card { background: #1e202b; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }\\n  .eyebrow { font-size: 11px; color: #ff5e7e; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }\\n  h2 { margin: 4px 0 12px; font-size: 16px; }\\n  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }\\n  .kpi { background: #272a38; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 12px; }\\n  .label { font-size: 11px; color: #9aa0b4; }\\n  .val { font-size: 18px; font-weight: 700; margin-top: 2px; }\\n</style>\\n</head>\\n<body>\\n  <div class=\\\"card\\\">\\n    <div class=\\\"eyebrow\\\">MetricSummaryCard · v1.0</div>\\n    <h2>Workspace Metrics</h2>\\n    <div class=\\\"grid\\\">\\n      <div class=\\\"kpi\\\"><div class=\\\"label\\\">Active Runs</div><div class=\\\"val\\\">24</div></div>\\n      <div class=\\\"kpi\\\"><div class=\\\"label\\\">Pass Rate</div><div class=\\\"val\\\">98%</div></div>\\n    </div>\\n  </div>\\n</body>\\n</html>\",\n  \"codeLanguage\": \"typescript\",\n  \"codeFilename\": \"MetricSummaryCard.ts\",\n  \"codeContent\": \"export interface MetricItem {\\n  label: string;\\n  value: string;\\n}\\n\\nexport function renderMetricSummary(title: string, items: MetricItem[]): string {\\n  return items.map((item) => `${item.label}: ${item.value}`).join(\\\" | \\\");\\n}\"\n}",
+        "preview": {
+          "previewKind": "html",
+          "htmlContent": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<style>\n  body { margin: 0; padding: 16px; background: #14151c; color: #f3f4f8; font-family: system-ui, -apple-system, sans-serif; }\n  .card { background: #1e202b; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; }\n  .eyebrow { font-size: 11px; color: #ff5e7e; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }\n  h2 { margin: 4px 0 12px; font-size: 16px; }\n  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }\n  .kpi { background: #272a38; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 12px; }\n  .label { font-size: 11px; color: #9aa0b4; }\n  .val { font-size: 18px; font-weight: 700; margin-top: 2px; }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <div class=\"eyebrow\">MetricSummaryCard · v1.0</div>\n    <h2>Workspace Metrics</h2>\n    <div class=\"grid\">\n      <div class=\"kpi\"><div class=\"label\">Active Runs</div><div class=\"val\">24</div></div>\n      <div class=\"kpi\"><div class=\"label\">Pass Rate</div><div class=\"val\">98%</div></div>\n    </div>\n  </div>\n</body>\n</html>",
+          "codeLanguage": "typescript",
+          "codeFilename": "MetricSummaryCard.ts",
+          "codeContent": "export interface MetricItem {\n  label: string;\n  value: string;\n}\n\nexport function renderMetricSummary(title: string, items: MetricItem[]): string {\n  return items.map((item) => `${item.label}: ${item.value}`).join(\" | \");\n}"
+        },
+        "timestamp": "2026-12-04T17:25:34.106Z"
+      }
+    ],
+    "createdAt": "2026-12-04T17:25:34.106Z",
+    "updatedAt": "2026-12-04T17:25:34.106Z"
+  },
+  {
+    "id": "arabic-tts-studio",
+    "name": "Arabic_TTS_Studio",
+    "pinned": true,
+    "studioType": "arabic_tts",
+    "toolType": "json_script",
+    "capability": "tts",
+    "initialRequest": "Convert the supplied Arabic script into professional Arabic narration. Preserve meaning, fix punctuation, prepare text for natural speech, generate audio, and save output.",
+    "agreedInstructions": "Normalize Arabic text (MSA or Egyptian Arabic), fix punctuation for natural breathing pauses, preview the clean spoken narration script, synthesize WAV speech via TTS, and save script + audio to outputs/.",
+    "skillMd": "# Arabic_TTS_Studio — Operating Rules (skill.md)\n\n## Language & Dialect\n- Support Modern Standard Arabic (الفصحى) and Egyptian Arabic (اللهجة المصرية), plus Gulf/Maghrebi scripts when requested.\n- Auto-detect dialect from the prompt or preserve the user's chosen dialect.\n\n## Text Preparation & Normalization\n- Remove extra tatweel (ـ), stray symbols, and markdown formatting before speech synthesis.\n- Fix Arabic punctuation (، ؛ ؟ .) so pacing sounds natural and human.\n- Clarify ambiguous numbers or abbreviations in spoken Arabic form.\n\n## Audio & Output Standards\n- Provide a clean final narration script preview before synthesis.\n- Save narration scripts and WAV audio files inside outputs/ and record every run in history/.",
+    "promptMd": "Convert the supplied Arabic script into professional Arabic narration. Preserve its meaning, correct punctuation, prepare the text for natural speech, generate audio, and save the final output.",
+    "workspaceYaml": "workspace: \"Arabic_TTS_Studio\"\nstudio: arabic_tts\ndialect: \"Egyptian Arabic / MSA\"\nvoice: Kore\nauto_approve: true\npermissions:\n  allow_tts: true\n  allow_file_write: true\n  allow_html: true\n  allow_code: false\nallowed_outputs:\n  - wav\n  - txt\n  - json",
+    "autoApproveActions": true,
+    "assets": [
+      {
+        "id": "asset-ar-1",
+        "name": "intro_script_ar.txt",
+        "mimeType": "text/plain",
+        "content": "أهلاً بكم في استوديو بريكس الصوتي. كل مساحة عمل هنا بتشتغل بقواعدها الخاصة عشان تحول النص العربي لنطق طبيعي وواضح بجودة احترافية.",
+        "addedAt": "2026-12-04T17:10:41.143Z"
+      }
+    ],
+    "actionRuns": [
+      {
+        "id": "run-ar-1",
+        "prompt": "Prepare Egyptian Arabic studio intro narration",
+        "status": "completed",
+        "createdAt": "2026-12-04T17:10:41.143Z",
+        "completedAt": "2026-12-04T17:10:41.143Z",
+        "steps": [
+          {
+            "id": "st-1",
+            "action": "Read",
+            "description": "Read supplied Arabic script and skill.md dialect rules",
+            "permission": "read_workspace",
+            "permitted": true,
+            "status": "completed",
+            "resultSummary": "Loaded Arabic script (147 chars)"
+          },
+          {
+            "id": "st-2",
+            "action": "Analyze",
+            "description": "Identify language and dialect (Egyptian Arabic)",
+            "permission": "analyze_prompt",
+            "permitted": true,
+            "status": "completed",
+            "resultSummary": "Detected Egyptian Arabic conversational tone"
+          },
+          {
+            "id": "st-3",
+            "action": "Prepare",
+            "description": "Normalize Arabic text and punctuation for natural speech",
+            "permission": "prepare_text",
+            "permitted": true,
+            "status": "completed",
+            "resultSummary": "Normalized spacing & sentence pauses"
+          },
+          {
+            "id": "st-4",
+            "action": "Preview",
+            "description": "Render final narration script preview",
+            "permission": "generate_preview",
+            "permitted": true,
+            "status": "completed",
+            "resultSummary": "Preview ready for TTS playback"
+          },
+          {
+            "id": "st-5",
+            "action": "Generate",
+            "description": "Prepare TTS voice configuration (Kore)",
+            "permission": "generate_tts",
+            "permitted": true,
+            "status": "completed",
+            "resultSummary": "Ready for Gemini WAV speech synthesis"
+          },
+          {
+            "id": "st-6",
+            "action": "Save",
+            "description": "Store normalized script in outputs/ and update history/",
+            "permission": "write_outputs",
+            "permitted": true,
+            "status": "completed",
+            "resultSummary": "Saved arabic_narration.txt"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "id": "out-ar-1",
+        "filename": "arabic_narration.txt",
+        "previewKind": "tts",
+        "mimeType": "text/plain",
+        "content": "أهلاً بكم في استوديو بريكس الصوتي. كل مساحة عمل هنا بتشتغل بقواعدها الخاصة عشان تحول النص العربي لنطق طبيعي وواضح بجودة احترافية.",
+        "createdAt": "2026-12-04T17:10:41.143Z"
+      }
+    ],
+    "history": [
+      {
+        "id": "hist-ar-1",
+        "summary": "Prepared Egyptian Arabic narration script",
+        "promptSnapshot": "Convert the supplied Arabic script into professional Arabic narration.",
+        "outputSnapshot": "أهلاً بكم في استوديو بريكس الصوتي. كل مساحة عمل هنا بتشتغل بقواعدها الخاصة عشان تحول النص العربي لنطق طبيعي وواضح بجودة احترافية.",
+        "skillSnapshot": "# Arabic_TTS_Studio — Operating Rules (skill.md)\n\n## Language & Dialect\n- Support Modern Standard Arabic (الفصحى) and Egyptian Arabic (اللهجة المصرية), plus Gulf/Maghrebi scripts when requested.\n- Auto-detect dialect from the prompt or preserve the user's chosen dialect.\n\n## Text Preparation & Normalization\n- Remove extra tatweel (ـ), stray symbols, and markdown formatting before speech synthesis.\n- Fix Arabic punctuation (، ؛ ؟ .) so pacing sounds natural and human.\n- Clarify ambiguous numbers or abbreviations in spoken Arabic form.\n\n## Audio & Output Standards\n- Provide a clean final narration script preview before synthesis.\n- Save narration scripts and WAV audio files inside outputs/ and record every run in history/.",
+        "timestamp": "2026-12-04T17:10:41.143Z"
+      }
+    ],
+    "isConfigured": true,
+    "lastOutput": "{\n  \"workspace\": \"Arabic_TTS_Studio\",\n  \"dialect\": \"Egyptian Arabic\",\n  \"voice\": \"Kore\",\n  \"style\": \"Warm, clear Egyptian Arabic studio narration with natural pauses\",\n  \"normalized_script\": \"أهلاً بكم في استوديو بريكس الصوتي. كل مساحة عمل هنا بتشتغل بقواعدها الخاصة عشان تحول النص العربي لنطق طبيعي وواضح بجودة احترافية.\",\n  \"checks\": {\n    \"punctuation_verified\": true,\n    \"tatweel_removed\": true,\n    \"ready_for_tts\": true\n  }\n}",
+    "messages": [
+      {
+        "id": "m-ar-1",
+        "role": "user",
+        "kind": "setup",
+        "content": "Convert the supplied Arabic script into professional Arabic narration. Preserve meaning, fix punctuation, and prepare it for speech.",
+        "timestamp": "2026-12-04T17:10:41.143Z"
+      },
+      {
+        "id": "m-ar-2",
+        "role": "assistant",
+        "kind": "setup",
+        "content": "Arabic_TTS_Studio prepared your Egyptian Arabic narration script. Press Play in this card to listen to the live TTS audio or paste a new Arabic script below.",
+        "toolOutput": "{\n  \"workspace\": \"Arabic_TTS_Studio\",\n  \"dialect\": \"Egyptian Arabic\",\n  \"voice\": \"Kore\",\n  \"style\": \"Warm, clear Egyptian Arabic studio narration with natural pauses\",\n  \"normalized_script\": \"أهلاً بكم في استوديو بريكس الصوتي. كل مساحة عمل هنا بتشتغل بقواعدها الخاصة عشان تحول النص العربي لنطق طبيعي وواضح بجودة احترافية.\",\n  \"checks\": {\n    \"punctuation_verified\": true,\n    \"tatweel_removed\": true,\n    \"ready_for_tts\": true\n  }\n}",
+        "preview": {
+          "previewKind": "tts",
+          "ttsText": "أهلاً بكم في استوديو بريكس الصوتي. كل مساحة عمل هنا بتشتغل بقواعدها الخاصة عشان تحول النص العربي لنطق طبيعي وواضح بجودة احترافية.",
+          "ttsStyle": "Warm, clear Egyptian Arabic studio narration with natural pauses",
+          "ttsVoice": "Kore"
+        },
+        "timestamp": "2026-12-04T17:10:41.143Z"
+      }
+    ],
+    "createdAt": "2026-12-04T17:10:41.143Z",
+    "updatedAt": "2026-12-04T17:10:41.143Z"
+  },
+  {
+    "id": "starter-markdown-table-box",
+    "name": "Universal_Report_Studio",
+    "pinned": false,
+    "studioType": "markdown",
+    "toolType": "json_script",
+    "capability": "general",
+    "initialRequest": "Turn project updates into a clean table & Word/PDF/Excel ready summary.",
+    "agreedInstructions": "Structure project updates into clean tabular rows and readable brief formatting ready to preview and export as Excel CSV, Word DOC, or PDF.",
+    "skillMd": "# Universal_Report_Studio — Workspace Rules (skill.md)\n\n## Operating Instructions\nStructure project updates into clean tabular rows and readable brief formatting ready to export as Excel CSV, Word DOC, or Print/PDF.\n\n## Hierarchy\n1. Platform safety & workspace.yaml permissions\n2. This skill.md operating specification\n3. Current prompt.md task input",
+    "promptMd": "Turn project updates into a clean table & Word/PDF/Excel ready summary.",
+    "workspaceYaml": "workspace: \"Universal_Report_Studio\"\nstudio: markdown\noutput_format: json_script\nvoice: Kore\nauto_approve: true\npermissions:\n  allow_tts: true\n  allow_file_write: true\n  allow_html: true\n  allow_code: true\nallowed_outputs:\n  - wav\n  - doc\n  - csv\n  - html\n  - svg\n  - md\n  - json\n  - txt",
+    "autoApproveActions": true,
+    "assets": [],
+    "actionRuns": [],
+    "outputs": [
+      {
+        "id": "out-rep-1",
+        "filename": "q4_launch_summary.csv",
+        "previewKind": "table",
+        "mimeType": "text/csv",
+        "content": "Deliverable,Owner,Status,Target\nArabic Voiceover Pack,Voice Studio,Ready,Day 1\nProduct Brief,Markdown Studio,Approved,Day 2\nBudget Breakdown,Table Engine,Verified,Day 3",
+        "createdAt": "2026-12-04T17:10:41.143Z"
+      }
+    ],
+    "history": [],
+    "isConfigured": true,
+    "lastOutput": "{\n  \"title\": \"Q4 Launch Summary\",\n  \"headers\": [\n    \"Deliverable\",\n    \"Owner\",\n    \"Status\",\n    \"Target\"\n  ],\n  \"rows\": [\n    [\n      \"Arabic Voiceover Pack\",\n      \"Voice Studio\",\n      \"Ready\",\n      \"Day 1\"\n    ],\n    [\n      \"Product Brief (DOC / PDF)\",\n      \"Markdown Studio\",\n      \"Approved\",\n      \"Day 2\"\n    ],\n    [\n      \"Budget Breakdown (CSV)\",\n      \"Table Engine\",\n      \"Verified\",\n      \"Day 3\"\n    ]\n  ]\n}",
+    "messages": [
+      {
+        "id": "m-rep-1",
+        "role": "user",
+        "kind": "setup",
+        "content": "Build a Q4 launch tracker table ready for Excel and team sharing.",
+        "timestamp": "2026-12-04T17:10:41.143Z"
+      },
+      {
+        "id": "m-rep-2",
+        "role": "assistant",
+        "kind": "setup",
+        "content": "Here is your formatted table preview. Use Download for Excel CSV or toggle JSON anytime.",
+        "toolOutput": "{\n  \"title\": \"Q4 Launch Summary\",\n  \"headers\": [\n    \"Deliverable\",\n    \"Owner\",\n    \"Status\",\n    \"Target\"\n  ],\n  \"rows\": [\n    [\n      \"Arabic Voiceover Pack\",\n      \"Voice Studio\",\n      \"Ready\",\n      \"Day 1\"\n    ],\n    [\n      \"Product Brief (DOC / PDF)\",\n      \"Markdown Studio\",\n      \"Approved\",\n      \"Day 2\"\n    ],\n    [\n      \"Budget Breakdown (CSV)\",\n      \"Table Engine\",\n      \"Verified\",\n      \"Day 3\"\n    ]\n  ]\n}",
+        "preview": {
+          "previewKind": "table",
+          "documentTitle": "Q4 Launch Summary",
+          "documentMarkdown": "# Q4 Launch Summary\n\n| Deliverable | Owner | Status | Target |\n| --- | --- | --- | --- |\n| Arabic Voiceover Pack | Voice Studio | Ready | Day 1 |\n| Product Brief (DOC / PDF) | Markdown Studio | Approved | Day 2 |\n| Budget Breakdown (CSV) | Table Engine | Verified | Day 3 |",
+          "tableHeaders": [
+            "Deliverable",
+            "Owner",
+            "Status",
+            "Target"
+          ],
+          "tableRows": [
+            [
+              "Arabic Voiceover Pack",
+              "Voice Studio",
+              "Ready",
+              "Day 1"
+            ],
+            [
+              "Product Brief (DOC / PDF)",
+              "Markdown Studio",
+              "Approved",
+              "Day 2"
+            ],
+            [
+              "Budget Breakdown (CSV)",
+              "Table Engine",
+              "Verified",
+              "Day 3"
+            ]
+          ]
+        },
+        "timestamp": "2026-12-04T17:10:41.143Z"
+      }
+    ],
+    "createdAt": "2026-12-04T17:10:41.143Z",
+    "updatedAt": "2026-12-04T17:10:41.143Z"
+  },
+  {
+    "id": "brixx-1796402923809-o8fs",
+    "name": "Text to Project",
+    "pinned": false,
+    "studioType": "general",
+    "toolType": "prompt",
+    "capability": "general",
+    "initialRequest": "I want to create a text to project..d",
+    "agreedInstructions": "Transform any user-provided text, idea, or brief description into a structured project plan. Include: 1. Project Title, 2. Core Objective, 3. Key Milestones (3-5 phases), 4. Required Resources or Tools, and 5. Immediate Next Steps. Keep the tone practical, clear, and actionable.",
+    "skillMd": "# Text to Project — Workspace Rules (skill.md)\n\n## Operating Instructions\nTransform any user-provided text, idea, or brief description into a structured project plan. Include: 1. Project Title, 2. Core Objective, 3. Key Milestones (3-5 phases), 4. Required Resources or Tools, and 5. Immediate Next Steps. Keep the tone practical, clear, and actionable.\n\n## Hierarchy\n1. Platform safety & workspace.yaml permissions\n2. This skill.md operating specification\n3. Current prompt.md task input",
+    "promptMd": "I want to create a text to project..d",
+    "workspaceYaml": "workspace: \"Text to Project\"\nstudio: general\noutput_format: prompt\nvoice: Kore\nauto_approve: true\npermissions:\n  allow_tts: true\n  allow_file_write: true\n  allow_html: true\n  allow_code: true\nallowed_outputs:\n  - wav\n  - doc\n  - csv\n  - html\n  - svg\n  - md\n  - json\n  - txt",
+    "autoApproveActions": true,
+    "assets": [],
+    "actionRuns": [],
+    "outputs": [],
+    "history": [],
+    "isConfigured": true,
+    "lastOutput": "Act as an experienced project manager. Convert the following raw idea into a structured project plan. Include: 1) Project Title, 2) Core Objective (1-2 sentences), 3) Key Milestones broken into 3-5 clear phases, 4) Required Resources or Tools, and 5) Immediate Next Steps to get started today. Raw Idea: [Insert your text here]",
+    "messages": [
+      {
+        "id": "msg-u-1796402972883",
+        "role": "user",
+        "kind": "setup",
+        "content": "I want to create a text to project..d",
+        "timestamp": "2026-12-04T16:49:32.883Z"
+      },
+      {
+        "id": "msg-a-1796402972884",
+        "role": "assistant",
+        "kind": "setup",
+        "content": "I've set up your Text to Project box! Whenever you drop in a rough idea or note, I'll turn it into a structured, actionable project plan.",
+        "toolOutput": "Act as an experienced project manager. Convert the following raw idea into a structured project plan. Include: 1) Project Title, 2) Core Objective (1-2 sentences), 3) Key Milestones broken into 3-5 clear phases, 4) Required Resources or Tools, and 5) Immediate Next Steps to get started today. Raw Idea: [Insert your text here]",
+        "timestamp": "2026-12-04T16:49:32.883Z"
+      }
+    ],
+    "createdAt": "2026-12-04T16:48:43.809Z",
+    "updatedAt": "2026-12-04T16:49:33.634Z"
+  },
+  {
+    "id": "starter-tts-box",
+    "name": "Voiceover TTS Script",
+    "pinned": true,
+    "studioType": "general",
+    "toolType": "json_script",
+    "capability": "tts",
+    "initialRequest": "Convert short announcements into a clean TTS JSON script with voice and tone.",
+    "agreedInstructions": "Transform any input text into a concise spoken-word TTS JSON script containing action, voice (Kore/Puck/Charon/Fenrir/Zephyr), style, and clean natural script text ready for live audio playback.",
+    "skillMd": "# Voiceover TTS Script — Workspace Rules (skill.md)\n\n## Operating Instructions\nTransform any input text into a concise spoken-word TTS JSON script containing action, voice (Kore/Puck/Charon/Fenrir/Zephyr), style, and clean natural script text ready for live audio playback.\n\n## Hierarchy\n1. Platform safety & workspace.yaml permissions\n2. This skill.md operating specification\n3. Current prompt.md task input",
+    "promptMd": "Convert short announcements into a clean TTS JSON script with voice and tone.",
+    "workspaceYaml": "workspace: \"Voiceover TTS Script\"\nstudio: general\noutput_format: json_script\nvoice: Kore\nauto_approve: true\npermissions:\n  allow_tts: true\n  allow_file_write: true\n  allow_html: true\n  allow_code: true\nallowed_outputs:\n  - wav\n  - doc\n  - csv\n  - html\n  - svg\n  - md\n  - json\n  - txt",
+    "autoApproveActions": true,
+    "assets": [],
+    "actionRuns": [],
+    "outputs": [],
+    "history": [],
+    "isConfigured": true,
+    "lastOutput": "{\n  \"action\": \"tts_voiceover\",\n  \"voice\": \"Charon\",\n  \"style\": \"Thoughtful, philosophical narrator, measured and resonant pace\",\n  \"script\": \"الخوارزمية ترى الخطأ نهاية لمسار، أما الإنسان فيراه معلومة جديدة. لو حكمت آلة رياضية على سعي الإنسان لاعتبرته هدراً للموارد، فالحسابات الباردة لا ترى في الفشل إلا انحرافاً يجب حذفه. لكن الإنسان يعمل بقانون مختلف؛ فهو لا يتقدم رغم أخطائه، بل يتقدم عبرها. داخل الإنسان تكمن تلك الخلية الفائقة، القدرة العجيبة على استخراج المعنى من الفوضى، والحكمة من العثرة. لم تُبنَ الحضارة لأن البشر كانوا معصومين من الخطأ، بل لأنهم امتلكوا شجاعة السير في طرق مجهولة. الآلة تُصحّح الخطأ لتصل إلى النتيجة، أما الإنسان فيحوّل الخطأ إلى معنى، ثم يحوّل المعنى إلى مستقبل.\"\n}",
+    "messages": [
+      {
+        "id": "m-tts-1",
+        "role": "user",
+        "kind": "setup",
+        "content": "Convert short announcements into a clean TTS JSON script with voice and tone.",
+        "timestamp": "2026-12-04T16:30:32.274Z"
+      },
+      {
+        "id": "m-tts-2",
+        "role": "assistant",
+        "kind": "setup",
+        "content": "Your TTS BRICKS BOX is ready. Click Generate & Play Audio below, or paste new text in the loop.",
+        "toolOutput": "{\n  \"action\": \"tts_voiceover\",\n  \"voice\": \"Kore\",\n  \"style\": \"Warm, confident product narrator at an easy pace\",\n  \"script\": \"Welcome to BRICKS. Every card is a reusable AI tool you shape once and run on anything new.\"\n}",
+        "preview": {
+          "ttsText": "Welcome to BRICKS. Every card is a reusable AI tool you shape once and run on anything new.",
+          "ttsStyle": "Warm, confident product narrator at an easy pace",
+          "ttsVoice": "Kore"
+        },
+        "timestamp": "2026-12-04T16:30:32.274Z"
+      },
+      {
+        "id": "msg-u-1796401945142",
+        "role": "user",
+        "kind": "loop",
+        "content": "أظن أن الفكرة يمكن تعميقها أكثر إذا تجاوزنا المقارنة البسيطة بين \"الإنسان والخوارزمية\" إلى مستوى أعمق: طبيعة الخطأ نفسها.\nفالخوارزمية ترى الخطأ نهايةً لمسار. أما الإنسان فيراه معلومة جديدة.\nيمكن إعادة صياغة الفكرة في المدخل بهذا النسق الفلسفي الأعمق:\nالمعادلة المستحيلة.. والخلية الفائقة في داخلنا\nهل توقفت يوماً لتسأل نفسك: من أين يأتي الإنسان بتلك الأفكار التي تبدو في ظاهرها غير منطقية، ثم تتحول بعد سنوات إلى اكتشافات تغيّر حياة الملايين؟\nتأمل المشهد من بعيد؛ سنجد أن الإنسان يفعل ما يبدو عبثياً وفق أي منطق حسابي صارم.\nنحفر آلاف الأمتار في الصخور بحثاً عن شيء لا نعرف يقيناً مكانه. ننفق الوقت والجهد والمال على احتمالات قد تفشل. نجرّب ثم نخطئ، ثم نعيد التجربة فنخطئ بطريقة مختلفة، ثم نعود للمحاولة مرة أخرى.\nولو حكمت آلة رياضية على هذا السلوك لاعتبرته هدراً للموارد. فالحسابات الباردة لا ترى في الخطأ إلا انحرافاً عن الهدف، ولا ترى في الفشل إلا نتيجة ينبغي حذفها من المسار.\nلكن الإنسان يعمل بقانون مختلف تماماً.\nفالخطأ بالنسبة للآلة خسارة للمعلومة، أما الخطأ بالنسبة للإنسان فهو معلومة جديدة.\nكل محاولة فاشلة تضيف شيئاً إلى فهمه للعالم. وكل تعثر يكشف له طريقاً لم يكن يراه. ولهذا لا يتقدم الإنسان رغم أخطائه، بل يتقدم عبر أخطائه.\nوهنا تظهر إحدى أعظم المفارقات في الوجود الإنساني:\nفلا توجد معادلة حسابية بسيطة تجمع أخطاءً متتالية لتنتج حقيقة. ولا توجد وصفة رياضية تقول إن الفشل المتكرر يولّد النجاح تلقائياً. ومع ذلك يحدث هذا أمام أعيننا كل يوم.\nكيف؟\nلأن داخل الإنسان شيئاً يتجاوز الحساب المجرد.\nهناك تلك الخلية الفائقة؛ القدرة العجيبة على استخراج المعنى من الفوضى، والنظام من التجربة، والحكمة من العثرة.\nفالإنسان لا يخزن نتائج محاولاته فقط، بل يعيد تفسيرها. لا يجمع المعلومات فحسب، بل يعيد بناء نفسه من خلالها. ولذلك يستطيع أن ينظر إلى الصخر فيرى فيه ذهباً، وينظر إلى المشكلة فيرى فيها فرصة، وينظر إلى الخطأ فيرى فيه خطوة أولى نحو الصواب.\nلهذا لم تكن الحضارة الإنسانية ثمرة الكمال، بل ثمرة النقص.\nلم تُبن المدن لأن البشر كانوا معصومين من الخطأ، ولم تُكتشف العلوم لأن العلماء عرفوا الإجابات منذ البداية، بل لأنهم امتلكوا شجاعة السير في طرق مجهولة، والقبول بعدم اليقين، والتعلم من كل طريق مغلق.\nوربما تكون هذه هي المعجزة الحقيقية للإنسان:\nأنه الكائن الوحيد الذي يستطيع تحويل الفشل إلى مادة خام للنجاح، والجهل إلى معرفة، والألم إلى حكمة، والصخر إلى ذهب.\nفلسفياً، أرى أن الفكرة الأقوى في كتابك ليست أن \"الإنسان أذكى من الخوارزمية\"، بل أن الإنسان يختلف عنها جوهرياً لأن الخوارزمية تبحث عن الإجابة، بينما الإنسان يكتشف نفسه أثناء البحث عن الإجابة.\nوهذه الجملة وحدها قد تكون محوراً كاملاً للكتاب:\n\"الآلة تُصحّح الخطأ لتصل إلى النتيجة، أما الإنسان فيحوّل الخطأ إلى معنى، ثم يحوّل المعنى إلى مستقبل.\"",
+        "timestamp": "2026-12-04T16:32:25.142Z"
+      },
+      {
+        "id": "msg-a-1796401960716",
+        "role": "assistant",
+        "kind": "loop",
+        "content": "تم تحويل النص الفلسفي إلى نص صوتي جاهز للتشغيل بنبرة تأملية عميقة.",
+        "toolOutput": "{\n  \"action\": \"tts_voiceover\",\n  \"voice\": \"Charon\",\n  \"style\": \"Thoughtful, philosophical narrator, measured and resonant pace\",\n  \"script\": \"الخوارزمية ترى الخطأ نهاية لمسار، أما الإنسان فيراه معلومة جديدة. لو حكمت آلة رياضية على سعي الإنسان لاعتبرته هدراً للموارد، فالحسابات الباردة لا ترى في الفشل إلا انحرافاً يجب حذفه. لكن الإنسان يعمل بقانون مختلف؛ فهو لا يتقدم رغم أخطائه، بل يتقدم عبرها. داخل الإنسان تكمن تلك الخلية الفائقة، القدرة العجيبة على استخراج المعنى من الفوضى، والحكمة من العثرة. لم تُبنَ الحضارة لأن البشر كانوا معصومين من الخطأ، بل لأنهم امتلكوا شجاعة السير في طرق مجهولة. الآلة تُصحّح الخطأ لتصل إلى النتيجة، أما الإنسان فيحوّل الخطأ إلى معنى، ثم يحوّل المعنى إلى مستقبل.\"\n}",
+        "preview": {
+          "ttsText": "الخوارزمية ترى الخطأ نهاية لمسار، أما الإنسان فيراه معلومة جديدة. لو حكمت آلة رياضية على سعي الإنسان لاعتبرته هدراً للموارد، فالحسابات الباردة لا ترى في الفشل إلا انحرافاً يجب حذفه. لكن الإنسان يعمل بقانون مختلف؛ فهو لا يتقدم رغم أخطائه، بل يتقدم عبرها. داخل الإنسان تكمن تلك الخلية الفائقة، القدرة العجيبة على استخراج المعنى من الفوضى، والحكمة من العثرة. لم تُبنَ الحضارة لأن البشر كانوا معصومين من الخطأ، بل لأنهم امتلكوا شجاعة السير في طرق مجهولة. الآلة تُصحّح الخطأ لتصل إلى النتيجة، أما الإنسان فيحوّل الخطأ إلى معنى، ثم يحوّل المعنى إلى مستقبل.",
+          "ttsStyle": "Thoughtful, philosophical narrator, measured and resonant pace",
+          "ttsVoice": "Charon"
+        },
+        "timestamp": "2026-12-04T16:32:40.715Z"
+      }
+    ],
+    "createdAt": "2026-12-04T16:30:32.274Z",
+    "updatedAt": "2026-12-04T17:06:25.948Z"
+  },
+  {
+    "id": "starter-infographic-box",
+    "name": "3-Step SVG Infographic",
+    "pinned": false,
+    "studioType": "general",
+    "toolType": "prompt",
+    "capability": "infographic",
+    "initialRequest": "Turn any process or summary into a crisp 3-step SVG infographic.",
+    "agreedInstructions": "For every topic or notes pasted by the user, summarize it into 3 clear visual steps and generate a clean, high-contrast responsive SVG infographic diagram (viewBox 0 0 640 260) with legible typography.",
+    "skillMd": "# 3-Step SVG Infographic — Workspace Rules (skill.md)\n\n## Operating Instructions\nFor every topic or notes pasted by the user, summarize it into 3 clear visual steps and generate a clean, high-contrast responsive SVG infographic diagram (viewBox 0 0 640 260) with legible typography.\n\n## Hierarchy\n1. Platform safety & workspace.yaml permissions\n2. This skill.md operating specification\n3. Current prompt.md task input",
+    "promptMd": "Turn any process or summary into a crisp 3-step SVG infographic.",
+    "workspaceYaml": "workspace: \"3-Step SVG Infographic\"\nstudio: general\noutput_format: prompt\nvoice: Kore\nauto_approve: true\npermissions:\n  allow_tts: true\n  allow_file_write: true\n  allow_html: true\n  allow_code: true\nallowed_outputs:\n  - wav\n  - doc\n  - csv\n  - html\n  - svg\n  - md\n  - json\n  - txt",
+    "autoApproveActions": true,
+    "assets": [],
+    "actionRuns": [],
+    "outputs": [],
+    "history": [],
+    "isConfigured": true,
+    "lastOutput": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" width=\"640\" height=\"260\">\n  <rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#F8FAFC\"/>\n  <text x=\"32\" y=\"42\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#0F172A\">How a BRICKS BOX Loop Works</text>\n  <rect x=\"32\" y=\"72\" width=\"170\" height=\"148\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\"/>\n  <text x=\"48\" y=\"104\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#2563EB\">01 · Request</text>\n  <text x=\"48\" y=\"130\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">Pick JSON Script or</text>\n  <text x=\"48\" y=\"148\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">Prompt and tighten</text>\n  <text x=\"48\" y=\"166\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">your initial goal.</text>\n  <path d=\"M210 146 L230 146\" stroke=\"#94A3B8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <rect x=\"236\" y=\"72\" width=\"170\" height=\"148\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\"/>\n  <text x=\"252\" y=\"104\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#2563EB\">02 · Agree Rules</text>\n  <text x=\"252\" y=\"130\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">Lock shared rules</text>\n  <text x=\"252\" y=\"148\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">at the start so runs</text>\n  <text x=\"252\" y=\"166\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">stay consistent.</text>\n  <path d=\"M414 146 L434 146\" stroke=\"#94A3B8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <rect x=\"440\" y=\"72\" width=\"168\" height=\"148\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#93C5FD\"/>\n  <text x=\"456\" y=\"104\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1D4ED8\">03 · Loop Sync</text>\n  <text x=\"456\" y=\"130\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#1E3A8A\">Send new inputs</text>\n  <text x=\"456\" y=\"148\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#1E3A8A\">with previous output</text>\n  <text x=\"456\" y=\"166\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#1E3A8A\">synced forward.</text>\n</svg>",
+    "messages": [
+      {
+        "id": "m-svg-1",
+        "role": "user",
+        "kind": "setup",
+        "content": "Turn any process or summary into a crisp 3-step SVG infographic.",
+        "timestamp": "2026-12-04T16:30:32.274Z"
+      },
+      {
+        "id": "m-svg-2",
+        "role": "assistant",
+        "kind": "setup",
+        "content": "Created your SVG Infographic BRICKS BOX. Send any topic below to generate a fresh diagram.",
+        "toolOutput": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" width=\"640\" height=\"260\">\n  <rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#F8FAFC\"/>\n  <text x=\"32\" y=\"42\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#0F172A\">How a BRICKS BOX Loop Works</text>\n  <rect x=\"32\" y=\"72\" width=\"170\" height=\"148\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\"/>\n  <text x=\"48\" y=\"104\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#2563EB\">01 · Request</text>\n  <text x=\"48\" y=\"130\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">Pick JSON Script or</text>\n  <text x=\"48\" y=\"148\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">Prompt and tighten</text>\n  <text x=\"48\" y=\"166\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">your initial goal.</text>\n  <path d=\"M210 146 L230 146\" stroke=\"#94A3B8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <rect x=\"236\" y=\"72\" width=\"170\" height=\"148\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\"/>\n  <text x=\"252\" y=\"104\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#2563EB\">02 · Agree Rules</text>\n  <text x=\"252\" y=\"130\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">Lock shared rules</text>\n  <text x=\"252\" y=\"148\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">at the start so runs</text>\n  <text x=\"252\" y=\"166\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">stay consistent.</text>\n  <path d=\"M414 146 L434 146\" stroke=\"#94A3B8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <rect x=\"440\" y=\"72\" width=\"168\" height=\"148\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#93C5FD\"/>\n  <text x=\"456\" y=\"104\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1D4ED8\">03 · Loop Sync</text>\n  <text x=\"456\" y=\"130\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#1E3A8A\">Send new inputs</text>\n  <text x=\"456\" y=\"148\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#1E3A8A\">with previous output</text>\n  <text x=\"456\" y=\"166\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#1E3A8A\">synced forward.</text>\n</svg>",
+        "preview": {
+          "svgMarkup": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" width=\"640\" height=\"260\">\n  <rect width=\"640\" height=\"260\" rx=\"16\" fill=\"#F8FAFC\"/>\n  <text x=\"32\" y=\"42\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"18\" font-weight=\"700\" fill=\"#0F172A\">How a BRICKS BOX Loop Works</text>\n  <rect x=\"32\" y=\"72\" width=\"170\" height=\"148\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\"/>\n  <text x=\"48\" y=\"104\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#2563EB\">01 · Request</text>\n  <text x=\"48\" y=\"130\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">Pick JSON Script or</text>\n  <text x=\"48\" y=\"148\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">Prompt and tighten</text>\n  <text x=\"48\" y=\"166\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">your initial goal.</text>\n  <path d=\"M210 146 L230 146\" stroke=\"#94A3B8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <rect x=\"236\" y=\"72\" width=\"170\" height=\"148\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#CBD5E1\"/>\n  <text x=\"252\" y=\"104\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#2563EB\">02 · Agree Rules</text>\n  <text x=\"252\" y=\"130\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">Lock shared rules</text>\n  <text x=\"252\" y=\"148\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">at the start so runs</text>\n  <text x=\"252\" y=\"166\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#334155\">stay consistent.</text>\n  <path d=\"M414 146 L434 146\" stroke=\"#94A3B8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  <rect x=\"440\" y=\"72\" width=\"168\" height=\"148\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#93C5FD\"/>\n  <text x=\"456\" y=\"104\" font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1D4ED8\">03 · Loop Sync</text>\n  <text x=\"456\" y=\"130\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#1E3A8A\">Send new inputs</text>\n  <text x=\"456\" y=\"148\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#1E3A8A\">with previous output</text>\n  <text x=\"456\" y=\"166\" font-family=\"DM Sans, sans-serif\" font-size=\"12\" fill=\"#1E3A8A\">synced forward.</text>\n</svg>"
+        },
+        "timestamp": "2026-12-04T16:30:32.274Z"
+      }
+    ],
+    "createdAt": "2026-12-04T16:30:32.274Z",
+    "updatedAt": "2026-12-04T17:08:06.674Z"
+  },
+  {
+    "id": "starter-code-box",
+    "name": "Clean Source Code Helper",
+    "pinned": false,
+    "studioType": "general",
+    "toolType": "prompt",
+    "capability": "code",
+    "initialRequest": "Generate clean, typed TypeScript or C++ utility functions from plain descriptions.",
+    "agreedInstructions": "Take the user's feature description or previous code output and produce clean, self-contained, edge-case-safe source code with zero external bloat.",
+    "skillMd": "# Clean Source Code Helper — Workspace Rules (skill.md)\n\n## Operating Instructions\nTake the user's feature description or previous code output and produce clean, self-contained, edge-case-safe source code with zero external bloat.\n\n## Hierarchy\n1. Platform safety & workspace.yaml permissions\n2. This skill.md operating specification\n3. Current prompt.md task input",
+    "promptMd": "Generate clean, typed TypeScript or C++ utility functions from plain descriptions.",
+    "workspaceYaml": "workspace: \"Clean Source Code Helper\"\nstudio: general\noutput_format: prompt\nvoice: Kore\nauto_approve: true\npermissions:\n  allow_tts: true\n  allow_file_write: true\n  allow_html: true\n  allow_code: true\nallowed_outputs:\n  - wav\n  - doc\n  - csv\n  - html\n  - svg\n  - md\n  - json\n  - txt",
+    "autoApproveActions": true,
+    "assets": [],
+    "actionRuns": [],
+    "outputs": [],
+    "history": [],
+    "isConfigured": true,
+    "lastOutput": "Refined normalizeScore in TypeScript with loop-based max calculation and edge-case guards.",
+    "messages": [
+      {
+        "id": "m-code-1",
+        "role": "user",
+        "kind": "setup",
+        "content": "Write a TypeScript helper that normalizes an array of numbers between 0 and 1.",
+        "timestamp": "2026-12-04T16:30:32.274Z"
+      },
+      {
+        "id": "m-code-2",
+        "role": "assistant",
+        "kind": "setup",
+        "content": "Here is your typed helper. Send follow-up requirements below to iterate on it.",
+        "toolOutput": "export function normalizeScore(values: number[]): number[] {\n  if (values.length === 0) return [];\n  const max = Math.max(...values);\n  if (max === 0) return values.map(() => 0);\n  return values.map((v) => Number((v / max).toFixed(3)));\n}",
+        "preview": {
+          "codeLanguage": "typescript",
+          "codeContent": "export function normalizeScore(values: number[]): number[] {\n  if (values.length === 0) return [];\n  const max = Math.max(...values);\n  if (max === 0) return values.map(() => 0);\n  return values.map((v) => Number((v / max).toFixed(3)));\n}",
+          "codeFilename": "normalizeScore.ts"
+        },
+        "timestamp": "2026-12-04T16:30:32.274Z"
+      },
+      {
+        "id": "msg-refine-1796402904668",
+        "role": "assistant",
+        "kind": "refine",
+        "content": "Polished `normalizeScore` to avoid stack overflow on large arrays, guard against `-0`, and handle non-finite values safely.",
+        "toolOutput": "Refined normalizeScore in TypeScript with loop-based max calculation and edge-case guards.",
+        "preview": {
+          "codeLanguage": "typescript",
+          "codeContent": "export function normalizeScore(values: number[]): number[] { if (values.length === 0) return []; let max = -Infinity; for (const v of values) { if (Number.isFinite(v) && v > max) max = v; } if (!Number.isFinite(max) || max === 0) return values.map(() => 0); return values.map((v) => (Number.isFinite(v) ? Number((v / max).toFixed(3)) || 0 : 0)); }",
+          "codeFilename": "normalizeScore.ts"
+        },
+        "timestamp": "2026-12-04T16:48:24.668Z"
+      }
+    ],
+    "createdAt": "2026-12-04T16:30:32.274Z",
+    "updatedAt": "2026-12-04T17:08:58.957Z"
+  }
+]
