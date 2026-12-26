@@ -1,1 +1,0 @@
-Short summary of solar energy
